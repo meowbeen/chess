@@ -1,15 +1,58 @@
 {
   "name": "chess",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
+  "description": "Chess 3D — C++ rules engine, Stockfish AI, local two-player",
+  "author": "meowbeen",
   "type": "module",
+  "main": "electron/main.cjs",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
     "build": "npm run build:wasm && tsc -b && vite build",
     "build:wasm": "bash cpp/build.sh",
     "test:engine": "g++ -std=c++17 -O2 cpp/chess_engine.cpp cpp/test_engine.cpp -o /tmp/chess_test && /tmp/chess_test",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "electron:dev": "concurrently -k -n vite,electron -c cyan,magenta \"npm run dev\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "electron:build": "npm run build && electron-builder",
+    "electron:pack": "npm run build && electron-builder --dir",
+    "icons:pad": "swift scripts/pad-icon.swift public/assets/icon-source.png build/icon.png public/assets/icon.png"
+  },
+  "build": {
+    "appId": "com.meowbeen.chess3d",
+    "productName": "Chess 3D",
+    "copyright": "Copyright © 2026",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "mac": {
+      "icon": "build/icon.icns",
+      "category": "public.app-category.games",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        "nsis"
+      ]
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "target": [
+        "AppImage"
+      ],
+      "category": "Game"
+    }
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
@@ -26,9 +69,13 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
+    "concurrently": "^10.0.7",
+    "electron": "^45.3.2",
+    "electron-builder": "^26.18.0",
     "oxlint": "^1.90.0",
     "tailwindcss": "^4.3.4",
     "typescript": "~7.0.2",
-    "vite": "^8.3.6"
+    "vite": "^8.3.6",
+    "wait-on": "^9.5.1"
   }
 }

@@ -1,5 +1,14 @@
 /// <reference types="vite/client" />
 
+interface ChessDesktopBridge {
+  isDesktop: boolean
+  platform: NodeJS.Platform
+}
+
+interface Window {
+  chessDesktop?: ChessDesktopBridge
+}
+
 declare module '*.mp3' {
   const src: string
   export default src

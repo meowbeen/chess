@@ -31,7 +31,8 @@ self.onmessage = (e: MessageEvent) => {
 function initializeEngine() {
   if (engine) return
   try {
-    engine = new Worker('/stockfish/stockfish.wasm.js')
+    // BASE_URL is "/" in browser-dev and "./" for Electron / file builds.
+    engine = new Worker(`${import.meta.env.BASE_URL}stockfish/stockfish.wasm.js`)
     engine.onmessage = (ev: MessageEvent) => {
       const line = ev.data
       if (typeof line !== 'string') return

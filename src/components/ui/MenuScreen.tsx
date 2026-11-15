@@ -155,6 +155,13 @@ export function MenuScreen({
             >
               Play
             </button>
+
+            <a
+              href="#/report"
+              className="mt-1 block text-center text-xs font-bold uppercase tracking-[0.16em] text-sky underline-offset-4 hover:underline"
+            >
+              Project report
+            </a>
           </div>
         </div>
       </div>
